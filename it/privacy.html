@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Informativa sulla Privacy — Brevio</title>
+    <link rel="alternate" hreflang="es" href="https://fcazalladev.github.io/brevio-whatsapp/privacy.html" />
+    <link rel="alternate" hreflang="en" href="https://fcazalladev.github.io/brevio-whatsapp/en/privacy.html" />
+    <link rel="alternate" hreflang="it" href="https://fcazalladev.github.io/brevio-whatsapp/it/privacy.html" />
+    <link rel="alternate" hreflang="fr" href="https://fcazalladev.github.io/brevio-whatsapp/fr/privacy.html" />
+    <link rel="alternate" hreflang="pt" href="https://fcazalladev.github.io/brevio-whatsapp/pt/privacy.html" />
+    <link rel="alternate" hreflang="de" href="https://fcazalladev.github.io/brevio-whatsapp/de/privacy.html" />
+    <link rel="alternate" hreflang="x-default" href="https://fcazalladev.github.io/brevio-whatsapp/en/privacy.html" />
+    <link rel="icon" type="image/png" href="../assets/app-icon.png" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container navbar__inner">
+        <a class="brand" href="./index.html">
+          <img src="../assets/app-icon.png" alt="Brevio" />
+          <span>Brevio</span>
+        </a>
+        <nav class="nav-links">
+          <a href="./index.html">Home</a>
+          <a href="./terms.html">Termini</a>
+          <a href="./legal.html">Note legali ed Eliminazione</a>
+          <div class="lang-bar" aria-label="Language">
+            <a class="lang-bar__item" href="../privacy.html">ES</a>
+            <a class="lang-bar__item" href="../en/privacy.html">EN</a>
+            <a class="lang-bar__item is-active" href="./privacy.html">IT</a>
+            <a class="lang-bar__item" href="../fr/privacy.html">FR</a>
+            <a class="lang-bar__item" href="../pt/privacy.html">PT</a>
+            <a class="lang-bar__item" href="../de/privacy.html">DE</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main class="legal-shell">
+      <div class="container">
+        <article class="legal-card">
+          <h1>Informativa sulla Privacy</h1>
+          <p class="legal-meta">Ultimo aggiornamento: 16 dicembre 2026 · App: Brevio (<code>com.breviotranscriber.app</code>)</p>
+          <h2>1. Titolare del Trattamento</h2>
+          <p>Il titolare del trattamento per <strong>Brevio</strong> è <strong>[Ragione Sociale]</strong>, con sede in [Indirizzo / Paese], email privacy: <a href="mailto:fcazalladev@gmail.com">fcazalladev@gmail.com</a>.</p>
+          <h2>2. Architettura Zero-Retention e Archiviazione 100 % Locale</h2>
+          <ul>
+            <li><strong>Nessuna registrazione:</strong> Brevio non richiede nome, email o password.</li>
+            <li><strong>Elaborazione in RAM:</strong> Il proxy su <strong>Cloudflare Workers</strong> elabora l’audio (max 4 MB / 5 min) in RAM volatile e lo elimina subito.</li>
+            <li><strong>Zero log dei contenuti:</strong> Audio, trascrizioni e riassunti non vengono mai salvati su server.</li>
+            <li><strong>Zero biometria vocale:</strong> Brevio non crea impronte vocali.</li>
+            <li><strong>Cronologia locale:</strong> Riassunti, attività e cache SHA-256 restano solo sul dispositivo (SQLite / IndexedDB).</li>
+          </ul>
+          <h2>3. Dati Tecnici e Permessi Nativi</h2>
+          <p>Permessi dichiarati in iOS (<code>Info.plist</code>) e Android (<code>AndroidManifest.xml</code>):</p>
+          <table class="legal-table">
+            <thead><tr><th>Dato o Permesso</th><th>Finalità</th><th>Base Giuridica / Controllo</th></tr></thead>
+            <tbody>
+              <tr><td><code>X-Device-Id</code> (UUID anonimo)</td><td>Gestione quota gratuita (15 min) e anti-abuso su Cloudflare KV.</td><td>Interesse legittimo / Esecuzione del servizio.</td></tr>
+              <tr><td>Calendario (<code>WRITE_CALENDAR</code> / <code>NSCalendarsUsageDescription</code>)</td><td>Creare eventi precompilati toccando <em>Agenda</em> (fallback <code>.ics</code>).</td><td>Consenso esplicito all’azione.</td></tr>
+              <tr><td>Contatti (<code>READ_CONTACTS</code> / <code>NSContactsUsageDescription</code>)</td><td>Collegare manualmente un riassunto a un contatto WhatsApp (opzionale).</td><td>Consenso esplicito e opzionale.</td></tr>
+              <tr><td>Biometria (<code>USE_BIOMETRIC</code> / <code>NSFaceIDUsageDescription</code>)</td><td>Bloccare localmente l’accesso all’archivio.</td><td>Impostazione locale opzionale.</td></tr>
+              <tr><td>Notifiche (<code>POST_NOTIFICATIONS</code>)</td><td>Avvisare al completamento della coda offline.</td><td>Consenso esplicito di sistema.</td></tr>
+              <tr><td>ATT (<code>NSUserTrackingUsageDescription</code>)</td><td>Autorizzazione iOS per annunci interstitial occasionali nel piano gratuito.</td><td>Consenso esplicito (UMP/GDPR + ATT).</td></tr>
+            </tbody>
+          </table>
+          <h2>4. Terze Parti e SDK</h2>
+          <ul>
+            <li><strong>Cloudflare Workers &amp; KV:</strong> Proxy in RAM e contatore globale anonimo.</li>
+            <li><strong>Fornitori IA (Google Gemini API o Groq API):</strong> Elaborano l’audio in transito su TLS senza ritenzione per addestramento.</li>
+            <li><strong>Google AdMob:</strong> Solo nel piano gratuito con consenso UMP/GDPR. Pro è 100 % senza annunci.</li>
+            <li><strong>RevenueCat:</strong> Validazione anonima degli acquisti App Store e Google Play.</li>
+          </ul>
+          <h2>5. Diritti GDPR e Autorità di Controllo</h2>
+          <p>Puoi eliminare subito tutti i dati da <strong>Impostazioni → Svuota tutto l’archivio</strong> o tramite <a href="./legal.html#account-deletion">Eliminazione Dati</a>. Puoi inoltre presentare reclamo al <strong>Garante per la protezione dei dati personali</strong>.</p>
+        </article>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>© 2026 Brevio App</span>
+        <div class="footer__links">
+          <a href="./index.html">Home</a>
+          <a href="./terms.html">Termini</a>
+          <a href="./legal.html#account-deletion">Eliminazione dati</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
